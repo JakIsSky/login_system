@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>IAS-101a</h1>
+                <h2>Login System</h2>
+                <p id="headerSubtitle">Sign in or create a new account</p>
+            </div>
+
+            {{MESSAGE}}
+
+            <div class="auth-tabs">
+                <button type="button" class="tab-btn {{LOGIN_TAB_ACTIVE}}" id="tabLogin" onclick="switchTab('login')">
+                    Sign In
+                </button>
+                <button type="button" class="tab-btn {{REGISTER_TAB_ACTIVE}}" id="tabRegister" onclick="switchTab('register')">
+                    Create Account
+                </button>
+            </div>
+
+            <form method="POST" action="/login" id="loginForm" class="{{LOGIN_FORM_CLASS}}">
+                <div class="form-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" name="username" placeholder="Enter username"
+                           autocomplete="username" value="{{USERNAME}}" required {{LOGIN_DISABLED}}>
+                </div>
+
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" name="password" placeholder="Enter password"
+                           autocomplete="current-password" required {{LOGIN_DISABLED}}>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember-label" for="remember-me">
+                        <input type="checkbox" id="remember-me" name="remember_me" value="1" {{REMEMBER_CHECKED}} {{LOGIN_DISABLED}}>
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="loginButton" class="save-btn submit-full" {{LOGIN_DISABLED}}>Sign In</button>
+            </form>
+
+            <form method="POST" action="/register" id="registerForm" class="{{REGISTER_FORM_CLASS}}">
+                <div class="form-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" name="username" placeholder="Choose a username (3-50 chars)" autocomplete="username" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" name="password" placeholder="Min. 8 chars (upper, lower, special, digit)" autocomplete="new-password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input type="password" id="reg-confirm" name="confirm_password" placeholder="Re-enter password" autocomplete="new-password" required>
+                </div>
+
+                <button type="submit" class="save-btn submit-full">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(mode) {
+            const loginForm = document.getElementById("loginForm");
+            const registerForm = document.getElementById("registerForm");
+            const tabLogin = document.getElementById("tabLogin");
+            const tabRegister = document.getElementById("tabRegister");
+
+            if (mode === "register") {
+                loginForm.classList.add("hidden");
+                registerForm.classList.remove("hidden");
+                tabLogin.classList.remove("active");
+                tabRegister.classList.add("active");
+            } else {
+                registerForm.classList.add("hidden");
+                loginForm.classList.remove("hidden");
+                tabRegister.classList.remove("active");
+                tabLogin.classList.add("active");
+            }
+        }
+
+        const alertBox = document.getElementById("authAlertBox");
+        if (alertBox && alertBox.dataset.seconds) {
+            let secondsLeft = Number(alertBox.dataset.seconds);
+            const countdown = document.getElementById("countdown");
+            const loginInputs = document.querySelectorAll(
+                '#loginForm input, #loginForm button'
+            );
+
+            const timer = setInterval(() => {
+                secondsLeft -= 1;
+                countdown.textContent = Math.max(secondsLeft, 0);
+
+                if (secondsLeft <= 0) {
+                    clearInterval(timer);
+                    alertBox.textContent = "You can now try logging in again.";
+                    alertBox.classList.remove("login-error");
+                    alertBox.classList.add("login-notice");
+
+                    loginInputs.forEach((input) => {
+                        input.disabled = false;
+                    });
+                    document.getElementById("login-username").focus();
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>
