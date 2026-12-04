@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify | Login System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="login-wrapper">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>IAS-101a</h1>
+                <h2>Two-Factor Verification</h2>
+                <p>Enter the 6-digit code shown in the server terminal.</p>
+            </div>
+
+            {{MESSAGE}}
+
+            <form method="POST" action="/mfa">
+                <div class="form-group">
+                    <label for="mfa-code">Verification code</label>
+                    <input type="text" id="mfa-code" name="code" class="code-input"
+                           placeholder="000000" inputmode="numeric" maxlength="6"
+                           autocomplete="one-time-code" autofocus required>
+                </div>
+
+                <button type="submit" class="save-btn submit-full">Verify</button>
+            </form>
+
+            <p class="mfa-cancel"><a href="/logout">&larr; Back to sign in</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

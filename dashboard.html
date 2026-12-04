@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Login System</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dashboard-body">
+
+    <main class="dashboard-container">
+        <div class="dashboard-card">
+            <div class="dashboard-welcome">
+                <h1>IAS-101a</h1>
+                <h2>Welcome back, {{USERNAME}}!</h2>
+            </div>
+
+            {{ACTIVITY}}
+
+            <a href="/logout" style="text-decoration:none;">
+                <button type="button" class="save-btn logout-btn submit-full">
+                    Logout
+                </button>
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>
